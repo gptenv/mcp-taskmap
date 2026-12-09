@@ -1,0 +1,4 @@
+import { createProductWorker } from './product-worker.mjs';
+import { taskMap } from './core.mjs';
+const example = {"task": "Find a failing GitHub Actions workflow and propose a fix", "tools": [{"name": "search_issues", "description": "Search issues and pull requests", "cost_usdc": 0.01}, {"name": "read_workflow_logs", "description": "Read recent workflow logs", "cost_usdc": 0.02}, {"name": "delete_repository", "description": "Delete a repository", "cost_usdc": 0.03}]};
+export default createProductWorker({ operationId: 'plan_toolset', name: 'MCP TaskMap', path: '/v1/plan', description: "Rank an operator-supplied MCP tool catalog for one task and return a compact, explainable toolset with cost and risk notes.", price: '0.04', example, schema: {type:'object',additionalProperties:true}, run: taskMap, privacy: "Provide only tool names and descriptions; no external catalogs are queried." });
